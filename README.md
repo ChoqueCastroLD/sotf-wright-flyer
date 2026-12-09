@@ -13,9 +13,9 @@ Open the blueprint book: the flyer has its own page at the end. Place it like an
 | Material | Amount | Goes into |
 |---|---|---|
 | Cloth | 18 | the two wings, the elevator and the rudders |
-| Sticks | 30 | the ribs, the struts and the skids |
+| Sticks | 30 | the spars, the struts and the skids |
 | Rope | 8 | the bracing wires |
-| Planks | 4 | the seats and the spars |
+| Planks | 4 | the seats and the propellers |
 | Wire | 2 | the motor windings |
 | Circuit board | 1 | the motor controller |
 | Tech mesh | 1 | the motor body |
@@ -30,7 +30,7 @@ The flyer is electric. Walk up to the battery box and **add batteries** from you
 
 ## Flying
 
-Walk up to a seat: the front one is the **pilot's**, the one beside it is for a **passenger**. A passenger can **take the controls** at any time the pilot's seat is free, even in the air.
+Walk up to a seat: the left one is the **pilot's**, the right one is for a **passenger**. A passenger can **take the controls** at any time the pilot's seat is free, even in the air.
 
 | Key | What it does |
 |---|---|
@@ -53,7 +53,7 @@ The view from behind leans into the turns with the wings; move the mouse to look
 
 ## Landing, crashes and repairs
 
-Touch down slowly and level. A hard landing or flying into rocks and trees damages the frame; a damaged motor coughs and trails smoke, and a flyer at zero is wrecked and will not fly. **Repair** it with duct tape, a quarter of the damage for each roll.
+Touch down slowly and level. A hard landing or flying into rocks and trees damages the frame; a damaged motor coughs and trails smoke, and a flyer at zero is wrecked and will not fly. **Repair** it with duct tape, each roll mends a quarter of its strength.
 
 ![The flyer on a beach after landing](screenshots/7-landed.png)
 
@@ -78,7 +78,7 @@ The flyer floats. It can taxi across the water at a walking pace, but it is too 
 
 ## Jumping out
 
-With the [Wingsuit](https://sotf-mods.com/) mod and a wingsuit on, jumping out in the air opens the suit as soon as you are clear of the wings. Glide down, or catch up with the flyer and take a seat again: the suit folds as you sit.
+With the [Wingsuit](https://sotf-mods.com/) mod and a wingsuit in your backpack, jumping out in the air opens the suit as soon as you are clear of the wings. Glide down, or catch up with the flyer and take a seat again: the suit folds as you sit.
 
 ![The flyer passing a snowy mountain](screenshots/4-mountain.png)
 
@@ -103,7 +103,7 @@ For testing, in the console (F1):
 |---|---|
 | `flyer_spawn` | A charged flyer in front of you |
 | `flyer_charge [batteries]` | Fill the nearest flyer's battery box |
-| `flyer_upgrade [rack\|motor\|wheels\|all]` | Fit upgrades to the nearest flyer for free |
+| `flyer_upgrade [part]` | Fit upgrades to the nearest flyer for free: `rack`, `motor`, `wheels` or `all` (the default) |
 | `flyer_hurt [hp]` | Damage the nearest flyer (25 by default) |
 | `flyer_repair` | Repair the nearest flyer |
 | `flyer_remove` | Remove the nearest flyer |
