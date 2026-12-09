@@ -1,0 +1,14 @@
+# Changelog
+
+## 1.0.0
+- First release: a 1903-style biplane built from the blueprint book (cloth, sticks, rope, planks, wire, a circuit board and tech mesh).
+- Electric: batteries go in the battery box (2 to start), about two minutes each per motor at full throttle; with the box empty it glides.
+- Two seats: the pilot and a passenger, who can take the controls whenever the pilot's seat is free, even in the air.
+- Flight with real lift, drag and stall: throttle on Sprint / Crouch, nose on W / S, bank on A / D; Crouch with the motor stopped brakes on the ground.
+- A view from behind that leans into the turns and swings with the mouse, or your own eyes with the spinning propeller in front (V).
+- Upgrades fitted on the flyer: two bigger battery boxes (4 and 6), a second motor, wheels.
+- Hard landings and collisions damage it; a damaged motor coughs and smokes; repair it with duct tape.
+- Floats and taxis on the water, but only takes off from land.
+- With the Wingsuit mod: jump out and the suit opens; sit back down from a glide and it folds.
+- Full multiplayer: the pilot flies on their own machine, everyone sees it smoothly; batteries, damage, upgrades and seats are shared.
+- Saved with the world. Controls legend in 16 languages, hidden together with the HUD.
