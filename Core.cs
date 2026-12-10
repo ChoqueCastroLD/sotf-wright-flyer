@@ -10,6 +10,9 @@ namespace WrightFlyer;
 public static class Core
 {
     public static bool InGame;
+    // A dedicated server has no player of its own (only a hidden stand-in): it keeps the flyers, nobody sits there.
+    public static bool Ds => RedLoader.Utils.LoaderEnvironment.IsDedicatedServer;
+    public static bool Started;
     public static bool Online => BoltNetwork.isRunning;
     public static bool Client => BoltNetwork.isClient;
     public static bool Host => !Client;
@@ -20,6 +23,7 @@ public static class Core
 
     public static void Boot()
     {
+        if (_h != null) return;
         if (AppDomain.CurrentDomain.GetData("flyer.stop") is Action old) try { old(); } catch (Exception e) { RLog.Error(e); }
         _h = new HarmonyLib.Harmony("wrightflyer");
         _h.PatchAll(typeof(Core).Assembly);
@@ -41,6 +45,7 @@ public static class Core
         SdkEvents.OnSonsSceneInitialized.Unsubscribe(_scene);
         Packets.Unregister(Net.Event);
         _h?.UnpatchSelf();
+        _h = null;
     }
 
     public static void Log(object o) => RLog.Msg("[Flyer] " + o);
@@ -60,17 +65,17 @@ public static class Core
     {
         if (!InGame)
         {
-            if (LocalPlayer.IsInWorld && LocalPlayer.Transform) Enter();
+            if (Ds ? Started && Terrain.activeTerrain : LocalPlayer.IsInWorld && LocalPlayer.Transform) Enter();
             return;
         }
-        if (!LocalPlayer.Transform) return;
+        if (!Ds && !LocalPlayer.Transform) return;
         Fleet.Tick();
-        Legend.Tick();
+        if (!Ds) Legend.Tick();
     }
 
     static void Late()
     {
-        if (!InGame || !LocalPlayer.Transform) return;
+        if (!InGame || (!Ds && !LocalPlayer.Transform)) return;
         Fleet.Late();
     }
 
@@ -85,6 +90,7 @@ public static class Core
     {
         if (!InGame) return;
         InGame = false;
+        Started = false;
         Fleet.Clear();
         Legend.Clear();
     }
@@ -150,5 +156,5 @@ public static class Core
         return null;
     }
 
-    public static ulong Me => Online && LocalPlayer.Transform && LocalPlayer.Transform.GetComponent<BoltEntity>() is { } e && e.isAttached ? e.networkId.PackedValue : 1;
+    public static ulong Me => !Ds && Online && LocalPlayer.Transform && LocalPlayer.Transform.GetComponent<BoltEntity>() is { } e && e.isAttached ? e.networkId.PackedValue : 1;
 }

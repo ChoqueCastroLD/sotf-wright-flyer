@@ -201,7 +201,7 @@ public static class Fleet
     public static void Tick()
     {
         var dt = Time.deltaTime;
-        Ride.Tick();
+        if (!Core.Ds) Ride.Tick();
         foreach (var f in All)
         {
             if (!f.Root) continue;
@@ -231,6 +231,7 @@ public static class Fleet
                 if (changed) Net.State(f);
             }
         }
+        if (Core.Ds) return;
         if (Time.time >= _nextFocus) Focus();
         var map = Sons.Input.InputSystem.InputMapping.@default;
         if (_focus.Do != null && LocalPlayer.IsInWorld && map.Take.WasPressedThisFrame())
@@ -248,8 +249,9 @@ public static class Fleet
         foreach (var f in All)
         {
             f.Show(dt);
-            Ride.Others(f);
+            if (!Core.Ds) Ride.Others(f);
         }
+        if (Core.Ds) return;
         Ride.Late();
         View.Late();
     }

@@ -2,9 +2,10 @@
   "id": "WrightFlyer",
   "name": "Wright Flyer",
   "author": "sotf-mods.com",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "Build a 1903-style biplane from a blueprint, fill its battery box and fly the island with a friend in the second seat. Fit a bigger box, a second motor and wheels, and jump out mid-air with a wingsuit. Works in multiplayer.",
   "loaderVersion": "0.8.6",
   "type": "Mod",
+  "platform": "Universal",
   "url": "https://sotf-mods.com/"
 }

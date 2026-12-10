@@ -14,16 +14,34 @@ public class WrightFlyerMod : SonsMod, ICustomSaveable<Data>, IOnBeforeLoadSaveR
     public bool IncludeInPlayerSave => false;
     public Data Save() => Fleet.Save();
     public void Load(Data data) => Fleet.Load(data);
-    public void OnBeforeLoadSave() => Blueprint.Register();
+    bool _setup;
+
+    // On a dedicated server OnSdkInitialized never runs: the same setup happens from whichever of these comes first.
+    public void OnBeforeLoadSave() => Setup();
+
+    protected override void OnGameStart()
+    {
+        Setup();
+        Core.Started = true;
+    }
 
     protected override void OnInitializeMod() => Config.Init();
 
     protected override void OnSdkInitialized()
     {
-        SettingsRegistry.CreateSettings(this, null, typeof(Config));
-        SonsSaveTools.Register(this);
+        if (!Core.Ds) SettingsRegistry.CreateSettings(this, null, typeof(Config));
+        Setup();
+    }
+
+    void Setup()
+    {
+        if (!_setup)
+        {
+            _setup = true;
+            SonsSaveTools.Register(this);
+            Core.Boot();
+        }
         Blueprint.Register();
-        Core.Boot();
     }
 
     static float F(string s, float d) => float.TryParse(s, NumberStyles.Float, CultureInfo.InvariantCulture, out var v) ? v : d;

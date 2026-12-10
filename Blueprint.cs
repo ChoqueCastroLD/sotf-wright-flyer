@@ -43,12 +43,15 @@ public static class Blueprint
             var recipe = Recipe();
             if (!recipe) return;
             recipe._alignToSurface = false;
-            // Only what a flyer can really hit counts against the spot: trees, rocks, props, blockers, the ground.
-            // (Not the grass and sticks, the water, or the player's own hands and feet.)
+            // The game places a structure where the player looks, minus its own radius. The flyer is wide, so with the
+            // usual reach (1.2) the kit stuck to the player's feet; 4 lets it follow the aim out to about 11 m.
+            recipe._maxDistanceMultiplier = 4;
+            // Only what the wings would really hit counts against the spot: trees, props, blockers. Not the ground
+            // itself (terrain and the rock that works as ground), so a slope is fine, nor grass, water or the player.
             recipe._useOverrideOverlapsLayerMask = true;
-            recipe._overrideOverlapsLayerMask = LayerMask.GetMask("TreeWS", "Prop", "BasicCollider", "Blocker", "Terrain", "SmallDynamic");
+            recipe._overrideOverlapsLayerMask = LayerMask.GetMask("TreeWS", "Prop", "Blocker", "SmallDynamic");
             Pin(recipe._builtPrefab);
-            Page(recipe);
+            if (!Core.Ds) Page(recipe);
         }
         catch (Exception e) { Core.Err(e); }
     }
@@ -93,36 +96,8 @@ public static class Blueprint
         }
     }
 
-    // The kit is wide and deep: it goes down a good few steps ahead of the player (never around them), lifted a
-    // little off the ground so a sloping beach doesn't cut into it. The finished flyer settles onto its skids.
-    public static float Reach = 7, Lift = 0.4f, BoxFloor = 0.3f;
-
-    [HarmonyPatch]
-    static class Ahead
-    {
-        static MethodBase TargetMethod() => AccessTools.Method(AccessTools.TypeByName("TheForest.Player.Actions.PlayerStructurePlaceAction+SinglePlaceOperation"), "CheckIfPlacementSpaceIsValid");
-
-        static void Prefix(object[] __args)
-        {
-            try
-            {
-                if (__args == null || __args.Length == 0 || __args[0] is not StructureCraftingNode node || !Ours(node) || !LocalPlayer.Transform) return;
-                var cam = LocalPlayer.MainCamTr;
-                var fwd = cam ? cam.forward : LocalPlayer.Transform.forward;
-                fwd.y = 0;
-                if (fwd.sqrMagnitude < 0.01f) return;
-                fwd.Normalize();
-                var me = LocalPlayer.Transform.position;
-                var at = node.transform.position;
-                var flat = at - me;
-                flat.y = 0;
-                var p = float.IsNaN(at.x) || flat.magnitude < Reach ? me + fwd * Reach : at;
-                p.y = Core.Ground(p) + Lift;
-                node.transform.position = p;
-            }
-            catch (Exception e) { Core.Err(e); }
-        }
-    }
+    // Knee height: a sloping beach under the wide wings is fine, a rock or a tree is not.
+    public static float BoxFloor = 0.8f;
 
     // The last piece added: the host turns the kit into a flyer. (A client that finishes it tells the host.)
     [HarmonyPatch(typeof(StructureCraftingNode), nameof(StructureCraftingNode.StructureCompleted))]

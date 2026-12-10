@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.4
+- Placing the kit now works like any other blueprint: it follows where you look, up to about 11 m away, and can be put down wherever the spot is clear. Before, it stayed stuck at your feet and often could not be placed at all.
+- Works on dedicated servers: install it on the server and on every player. The server keeps the flyers, their batteries, seats and damage, saves them, and turns a finished kit into a flyer for everyone.
+
 ## 1.0.3
 - Easier to place: the kit now goes down a few steps ahead of you instead of around you, lifted slightly so a sloping beach doesn't block it.
 - Only real obstacles (trees, rocks, props, buildings, terrain) block the spot; grass, sticks and water no longer do.
