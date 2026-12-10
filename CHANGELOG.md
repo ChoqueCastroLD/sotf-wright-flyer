@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.0.2
+- Same as 1.0.1, rebuilt without unfinished placement changes that slipped into it.
+
 ## 1.0.1
 - Faster to get into a game: the flyer's rope is now taken straight from the game's mooring post instead of searching every loaded rope, about 0.14 s less on every load. It looks exactly the same.
 
