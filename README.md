@@ -1,5 +1,7 @@
 # Wright Flyer
 
+> **Abandoned:** this mod is no longer maintained and will not get updates or fixes. The code stays here as is.
+
 Build a 1903-style biplane from the blueprint book, fill its battery box and fly over the island, with a friend in the second seat. Fit a bigger battery box, a second motor and wheels as you find the parts, and jump out mid-air with a wingsuit.
 
 ![The flyer high over the coast, a mountain ridge on one side and the sea on the other](screenshots/1-over-the-coast.png)
