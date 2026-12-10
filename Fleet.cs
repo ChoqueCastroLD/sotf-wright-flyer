@@ -72,7 +72,11 @@ public static class Fleet
     // A blueprint finished here (on the host).
     public static void Built(Vector3 pos, float yaw)
     {
-        var f = Spawn(0, pos, yaw, true);
+        var f = Spawn(0, pos, yaw, false);
+        if (f == null) return;
+        // Built a little above the ground: it drops onto its skids.
+        f.Grounded = false;
+        Net.State(f);
         if (f != null) Core.Log($"flyer {f.Id} built at {pos:F0}");
     }
 

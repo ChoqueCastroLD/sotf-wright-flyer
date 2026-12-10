@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.3
+- Easier to place: the kit now goes down a few steps ahead of you instead of around you, lifted slightly so a sloping beach doesn't block it.
+- Only real obstacles (trees, rocks, props, buildings, terrain) block the spot; grass, sticks and water no longer do.
+- The finished flyer settles onto its skids.
+
 ## 1.0.2
 - Same as 1.0.1, rebuilt without unfinished placement changes that slipped into it.
 
