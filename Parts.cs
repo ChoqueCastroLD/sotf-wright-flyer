@@ -30,6 +30,10 @@ public static class Parts
         Stick = Source(sys, 40, "BranchABMesh");
         Plank = Source(sys, 106, "LogPlankHalfAMesh_LOD0");
         if (!Stick.Mesh || !Plank.Mesh) return false;
+        // The climbing rope: the mooring post's rope is the same mesh and material, read straight from its recipe.
+        // (Searching every loaded rope component instead cost about 140 ms of the load; kept only as a fallback.)
+        Rope = Source(sys, 118, "ClimbRope");
+        if (!Rope.Mesh)
         foreach (var g in Resources.FindObjectsOfTypeAll<RopeSetGroundHeight>())
         {
             if (!g || g.gameObject.scene.IsValid() || g.transform.root.name != "ClimbRopeElement") continue;
